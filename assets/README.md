@@ -1,0 +1,1 @@
+Original geometric SVG interface marks. The cavern, facets, elemental locks, beam, particles, barrier and shards are rendered procedurally on Canvas for crisp scaling.
