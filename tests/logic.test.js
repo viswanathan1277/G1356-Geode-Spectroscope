@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {bounceShard,beamHitsShard} from '../src/collision.js';import {LEVELS,clamp} from '../src/levels.js';import {Spectroscope} from '../src/spectroscope.js';
+test('facet angles are clamped',()=>{assert.equal(clamp(5,-1,1),1);assert.equal(clamp(-5,-1,1),-1);});
+test('both levels have distinct challenge layouts',()=>{assert.equal(LEVELS.length,2);assert.equal(LEVELS[0].shards.length,0);assert.equal(LEVELS[1].shards.length,3);});
+test('shards bounce within cavern bounds',()=>{const s={x:1,y:120,r:10,vx:-2,vy:0};bounceShard(s,960,540);assert.ok(s.x>=10);assert.ok(s.vx>0);});
+test('spectroscope starts with two facets',()=>{const s=new Spectroscope(LEVELS[0].facets);assert.equal(s.facets.length,2);assert.equal(s.deviation(),0);});
+test('beam collision is spatially bounded',()=>{const s=new Spectroscope(LEVELS[0].facets);assert.equal(beamHitsShard({x:300,y:270,r:15},s),true);assert.equal(beamHitsShard({x:300,y:400,r:8},s),false);});
