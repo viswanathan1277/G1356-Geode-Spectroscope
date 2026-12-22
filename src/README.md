@@ -1,0 +1,12 @@
+Source map:
+- main.js: browser lifecycle, animation loop, overlays, input wiring.
+- game.js: state updates, timer, shard hazards, pulse resolution, win/loss.
+- levels.js: level layouts, elemental locks, timing and barrier phases.
+- spectroscope.js: two-facet selection and wavelength tuning.
+- renderer.js: Canvas scene, crystals, beam, locks and hazards.
+- input.js: keyboard and pointer input.
+- collision.js: shard bounce and beam intersection.
+- particles.js: impact and success effects.
+- hud.js: timer, score, phase and objective display.
+- audio.js: optional Web Audio feedback.
+- storage.js: best-score persistence.
