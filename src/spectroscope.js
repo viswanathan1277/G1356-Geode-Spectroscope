@@ -12,5 +12,5 @@ export class Spectroscope{
  selectAt(p){let best=0,dist=70;this.facets.forEach((f,i)=>{const d=Math.hypot(p.x-f.x,p.y-f.y);if(d<dist){best=i;dist=d;}});this.selected=best;}
  tune(delta){this.facets[this.selected].angle=clamp(this.facets[this.selected].angle+delta,-1.25,1.25);}
  deviation(){return this.facets.reduce((sum,f)=>sum+f.angle,0);}
- wavelength(){return Math.round((this.facets[0].angle+1.25)/2.5*3+(this.facets[1].angle+1.25)/2.5*3)%7;}
+ wavelength(){const dispersion=this.facets[0].angle-this.facets[1].angle;return Math.max(0,Math.min(6,Math.round((dispersion+2.5)/5*6)));}
 }
