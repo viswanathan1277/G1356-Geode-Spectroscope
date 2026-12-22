@@ -1,0 +1,2 @@
+export function bounceShard(s,w,h){if(s.x<s.r||s.x>w-s.r)s.vx*=-1;if(s.y<85+s.r||s.y>h-s.r)s.vy*=-1;s.x=Math.max(s.r,Math.min(w-s.r,s.x));s.y=Math.max(85+s.r,Math.min(h-s.r,s.y));}
+export function beamHitsShard(s,scope){const y=270+scope.deviation()*45;const dx=475-205,dy=y-270,t=Math.max(0,Math.min(1,((s.x-205)*dx+(s.y-270)*dy)/(dx*dx+dy*dy)));return Math.hypot(s.x-(205+t*dx),s.y-(270+t*dy))<s.r+5;}
