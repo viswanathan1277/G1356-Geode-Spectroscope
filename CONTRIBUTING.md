@@ -1,0 +1,1 @@
+Keep the game dependency-free and playable from a static file server. Keep gameplay rules in game modules and drawing code in the renderer. Add tests for reusable collision and tuning rules. Verify both levels, keyboard and pointer input, sound toggle, restart, win, and loss flows.
