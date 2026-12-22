@@ -1,0 +1,1 @@
+const KEY='g1356-best-score';export function getBest(){try{return Number(localStorage.getItem(KEY))||0;}catch{return 0;}}export function saveBest(n){try{if(n>getBest())localStorage.setItem(KEY,String(n));}catch(e){/* storage optional */}}
